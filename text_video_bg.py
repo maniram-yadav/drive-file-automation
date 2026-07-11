@@ -34,8 +34,11 @@ class TextOverlayEngine:
         # 1. Open the background video to get its exact canvas dimensions
         # bg_clip = VideoFileClip(bg_video_path).subclipped(0, duration)
         duration = wrap_factor_square["duration"]
+        CROP_W = 576
+        CROP_H = 1024
         # 1. Load the background video clip
-        bg_clip = VideoFileClip(bg_video_path)
+        bg_clip =(VideoFileClip(bg_video_path)
+                   .resized((CROP_W, CROP_H))) 
         # 2. Check if the video is shorter than the requested duration
         if bg_clip.duration < duration:
             print(f"Warning: Background video ({bg_clip.duration}s) is shorter than target duration ({duration}s). Looping video.")
@@ -177,11 +180,11 @@ if __name__ == "__main__":
     image_prefix = "motivational_"
     background_image_path = "bg4.jpg" 
     wrap_factor_vertical = {
-        "title_size": 2.5,
-        "content_size": 2,
+        "title_size": 4,
+        "content_size": 3,
         "bg_image":"bg4.jpeg",
-        "title_font_size": 70,
-        "content_font_size": 60,
+        "title_font_size": 60,
+        "content_font_size": 50,
         "output_folder" : "temp/videos/motivational_vertical",
         "background_video_path":"temp/videos/bg1.mp4",
         "color": "white",
