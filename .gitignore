@@ -5,3 +5,8 @@ service-account_old.json
 __pycache__/
 token.pickle
 
+**/*.mp4
+**/*.jpeg
+*.mp4
+*.jpeg
+temp/**
